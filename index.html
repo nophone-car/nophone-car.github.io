@@ -954,6 +954,13 @@ const DEALER_CONFIG = {
     }
   });
 
+  // 오픈채팅 링크가 있으면 '카카오톡' 칸 안내 문구 교체
+  var kakaoLabelEl = document.querySelector('[data-site="kakaoLabel"]');
+  if (kakaoLabelEl && SITE.kakaoOpenChat) {
+    kakaoLabelEl.textContent = "오픈채팅 상담";
+    kakaoLabelEl.classList.remove("placeholder");
+  }
+
   var hasKakao = !!(SITE.kakaoOpenChat && SITE.kakaoOpenChat.trim());
   var kakaoLink = document.getElementById("kakao-link");
   var footLinks = document.getElementById("foot-links");
