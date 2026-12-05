@@ -3,6 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+const DEALER_CONFIG = {
+  companyName: "#unknow#",
+  dealerName: "#unknow#",
+  bizNumber: "#unknow#",
+  officeAddr: "#unknow#",
+  kakaoOpenChat: "#unknow#"
+};
+</script>
 <title>번호 없는 내 차 진짜 견적소 | 전화번호 안 받습니다</title>
 <meta name="description" content="전화번호 안 받습니다. 차량 정보와 차량번호만 남기면 10년 경력 딜러가 직접 조회해, 이 홈페이지에서 차량번호로 바로 예상 매입가를 확인하실 수 있습니다. 영업전화 0통, 전국 출장 & 탁송 가능.">
 <meta property="og:title" content="번호 없는 내 차 진짜 견적소">
@@ -881,12 +890,6 @@
         </div>
       </div>
 
-      <!--
-        ============================================================
-        [추후 입력] 아래 값은 나중에 채우면 그대로 화면에 반영됩니다.
-        index.html 맨 아래 <script> 안의 SITE 객체만 고치면 됩니다.
-        ============================================================
-      -->
       <div class="biz" id="biz-info">
         <div><b>상호</b> <span class="placeholder" data-site="company">추후 입력</span></div>
         <div><b>딜러</b> <span class="placeholder" data-site="dealerName">추후 입력</span> · <b>경력</b> 중고차 매입 10년</div>
@@ -916,17 +919,25 @@
 (function () {
   "use strict";
 
-  /* ============================================================
-     [여기만 고치면 됩니다] 사업자 정보 / 카카오톡 링크
-     값을 채우면 자동 반영됩니다. (빈 값이면 "추후 입력")
-     ============================================================ */
+  /* 사업자 정보·카카오톡 링크는 index.html 상단 DEALER_CONFIG 값을 그대로 사용.
+     값이 비어 있으면 푸터는 "추후 입력", 카톡 버튼은 숨김. */
+  var CFG = (typeof DEALER_CONFIG !== "undefined" && DEALER_CONFIG) ? DEALER_CONFIG : {};
+
+  function cfgVal(key) {
+    var v = CFG[key];
+    if (typeof v !== "string") return "";
+    v = v.trim();
+    if (!v || v.charAt(0) === "#") return "";
+    return v;
+  }
+
   var SITE = {
-    company: "",        // 예: OO오토매매상사
-    dealerName: "",     // 예: 김OO (딜러명)
-    bizNo: "",          // 예: 123-45-67890
-    address: "",        // 예: 서울 강남구 OO로 123
-    kakaoOpenChat: "",  // 예: https://open.kakao.com/o/xxxxxxx
-    kakaoLabel: ""      // 예: 카카오톡 오픈채팅 상담
+    company: cfgVal("companyName"),
+    dealerName: cfgVal("dealerName"),
+    bizNo: cfgVal("bizNumber"),
+    address: cfgVal("officeAddr"),
+    kakaoOpenChat: cfgVal("kakaoOpenChat"),
+    kakaoLabel: ""
   };
 
   /* 딜러가 금액을 적는 구글 시트 (예상 매입가 = I열, 딜러 안내 = J열) */
