@@ -414,7 +414,9 @@ const DEALER_CONFIG = {
   .kakao-float{position:fixed;right:20px;bottom:24px;z-index:90;width:56px;height:56px;border-radius:50%;
     display:grid;place-items:center;background:#FEE500;border:1px solid rgba(25,25,25,.07);
     box-shadow:0 12px 28px -12px rgba(23,25,27,.42), 0 2px 6px rgba(23,25,27,.10);
-    transition:transform .18s ease,box-shadow .18s ease,bottom .25s ease}
+    opacity:0;visibility:hidden;
+    transition:opacity .22s ease,visibility .22s ease,transform .18s ease,box-shadow .18s ease,bottom .25s ease}
+  .kakao-float.on{opacity:1;visibility:visible}
   .kakao-float[hidden]{display:none!important}
   .kakao-float svg{width:26px;height:26px;display:block}
   .kakao-float .lbl{position:absolute;right:calc(100% + 10px);white-space:nowrap;background:var(--ink);color:#fff;
@@ -498,7 +500,7 @@ const DEALER_CONFIG = {
     .kakao-float{right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:52px;height:52px}
     .kakao-float svg{width:24px;height:24px}
     .kakao-float .lbl{display:none}
-    body.cta-on .kakao-float{bottom:calc(82px + env(safe-area-inset-bottom))}
+    body.cta-on .kakao-float{bottom:calc(92px + env(safe-area-inset-bottom))}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -1372,6 +1374,20 @@ const DEALER_CONFIG = {
       stickyCta.classList.remove("show");
     }
     document.body.classList.toggle("cta-on", on);
+
+    /* 히어로의 차량번호 조회 카드를 가리지 않도록, 겹치는 동안에는 플로팅 카톡을 잠시 감춥니다 */
+    if (kakaoFloat) {
+      var showFloat = true;
+      var glass = document.querySelector(".hero .glass") || document.querySelector(".glass");
+      if (glass) {
+        var fr = kakaoFloat.getBoundingClientRect();
+        var gr = glass.getBoundingClientRect();
+        var pad = 10;
+        var hit = !(fr.right < gr.left - pad || fr.left > gr.right + pad || fr.bottom < gr.top - pad || fr.top > gr.bottom + pad);
+        if (hit) showFloat = false;
+      }
+      kakaoFloat.classList.toggle("on", showFloat);
+    }
   }
   window.addEventListener("scroll", toggleSticky, { passive: true });
   toggleSticky();
