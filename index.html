@@ -14,10 +14,10 @@ const DEALER_CONFIG = {
   kakaoOpenChat: "https://open.kakao.com/o/s8HUTd0i"
 };
 </script>
-<title>번호 없는 내 차 진짜 견적소 | 전화번호 안 받습니다</title>
-<meta name="description" content="전화번호 안 받습니다. 차량 정보와 차량번호만 남기면 10년 경력 딜러가 직접 조회해, 이 홈페이지에서 차량번호로 바로 예상 매입가를 확인하실 수 있습니다. 영업전화 0통, 전국 출장 & 탁송 가능.">
+<title>번호 없는 내 차 진짜 견적소 | 전화번호 없이 견적 확인</title>
+<meta name="description" content="전화번호 없이 차량 정보와 차량번호만 남기면 10년 경력 딜러가 직접 조회해, 이 홈페이지에서 차량번호로 바로 예상 매입가를 확인하실 수 있습니다. 직접 통화 상담을 원하실 때만 연락처를 남길 수 있습니다. 영업전화 0통, 전국 출장 & 탁송 가능.">
 <meta property="og:title" content="번호 없는 내 차 진짜 견적소">
-<meta property="og:description" content="전화번호 안 받습니다. 차량번호만 남기면 내 차 '진짜 매입가'를 홈페이지에서 바로 확인하세요. 영업전화 0통 · 10년 경력 딜러 직접 매입 · 전국 출장 & 탁송.">
+<meta property="og:description" content="전화번호 없이 차량번호만 남기면 내 차 '진짜 매입가'를 홈페이지에서 바로 확인하세요. 영업전화 0통 · 10년 경력 딜러 직접 매입 · 전국 출장 & 탁송.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317191B'/%3E%3Cpath d='M14 38l3-9c.6-2 2.4-3.3 4.5-3.3h21c2.1 0 3.9 1.3 4.5 3.3l3 9' stroke='%23FFFFFF' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Crect x='11' y='37' width='42' height='10' rx='4' fill='%23FFFFFF'/%3E%3Ccircle cx='20' cy='47' r='3.4' fill='%2317191B'/%3E%3Ccircle cx='44' cy='47' r='3.4' fill='%2317191B'/%3E%3C/svg%3E">
@@ -331,6 +331,11 @@ const DEALER_CONFIG = {
   .err{display:none;margin-top:10px;font-size:14px;color:#8A2B22;background:#FDF3F2;border:1px solid #F3C9C4;
     border-radius:11px;padding:12px 14px}
   .err.show{display:block}
+  /* 전화 상담(선택) 칸 */
+  .fg-call{margin-top:6px;padding:16px 16px 2px;background:#FBFAF8;border:1px dashed var(--line-2);border-radius:16px}
+  .fg-call .lbl{font-size:15px}
+  .fg-call .inp{background:#fff}
+  .call-ok{display:none;margin-top:12px;font-size:14px;font-weight:750;color:var(--deep);line-height:1.7}
 
   /* done */
   .done-box{display:none;padding:8px 0 4px}
@@ -549,7 +554,7 @@ const DEALER_CONFIG = {
       <span class="eyebrow"><span class="bar"></span>10년 경력 딜러의 직매입</span>
 
       <h1>
-        <span class="l1">전화번호 안 받습니다.</span>
+        <span class="l1">전화번호 안 물어봅니다.</span>
         <span class="l2">차량번호만 남기면<br><span class="mark">진짜 매입가</span>.</span>
       </h1>
 
@@ -567,7 +572,7 @@ const DEALER_CONFIG = {
 
       <span class="hero-note">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.4" stroke="#8A8F94" stroke-width="1.6"/><path d="M8.6 12.2l2.4 2.4 4.4-4.6" stroke="#0E7C5A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        신청서에 전화번호 칸이 없습니다 · 이메일도 받지 않습니다
+        신청서에 전화번호는 필수 칸이 아닙니다 · 이메일은 받지 않습니다
       </span>
 
       <div class="figures">
@@ -659,7 +664,7 @@ const DEALER_CONFIG = {
           </span>
           <div class="big"><b>0</b><span>통</span></div>
           <h3>영업전화가 갈 곳이 없습니다</h3>
-          <p>번호를 받지 않으니 보험·렌트·타 업체 영업 전화가 이어질 수가 없습니다. 연락은 원하실 때만.</p>
+          <p>번호를 남기지 않으시면 보험·렌트·타 업체 영업 전화로 이어질 일이 없습니다. 통화 상담은 원하실 때만 신청하시면 됩니다.</p>
         </article>
 
         <article class="bc bc-mid">
@@ -730,7 +735,7 @@ const DEALER_CONFIG = {
         <div class="step">
           <span class="no">1</span>
           <h3>신청서에 6가지만 적기</h3>
-          <p>차종·연식, 주행거리, 차량번호, 사는 지역, 차 상태, 특이사항. <b>전화번호는 받지 않습니다.</b></p>
+          <p>차종·연식, 주행거리, 차량번호, 사는 지역, 차 상태, 특이사항. <b>전화번호는 필수가 아닙니다.</b></p>
           <span class="tag">약 30초</span>
         </div>
         <div class="step">
@@ -755,7 +760,7 @@ const DEALER_CONFIG = {
       <div class="form-card">
         <div class="fhead">
           <h2>내 차 진짜 매입가 신청서</h2>
-          <p>아래 <b>6가지</b>만 채워주시면 됩니다. <b>전화번호·이메일 칸은 없습니다.</b></p>
+          <p>아래 <b>6가지</b>만 채워주시면 됩니다. <b>전화번호·이메일은 필수로 받지 않습니다.</b></p>
           <span class="count-badge">약 30초면 끝나요</span>
         </div>
 
@@ -811,6 +816,13 @@ const DEALER_CONFIG = {
             <span class="hint">지인 차를 소개하실 때는 ‘지인 소개’라고 적어주세요.</span>
           </div>
 
+          <div class="fg fg-call" id="fg-call">
+            <label class="lbl" for="f-call">7. 전화 상담을 원하시면 연락처를 남겨 주세요 <span class="opt">(선택)</span></label>
+            <input class="inp" id="f-call" name="call_contact" type="tel" inputmode="tel" placeholder="예: 010-1234-5678" autocomplete="tel">
+            <span class="hint">직접 통화로 상담받고 싶을 때만 적어 주세요. 남기시면 딜러가 <b>한 번만</b> 전화드립니다.<br>비워 두시면 전화·문자 없이 카톡으로만 안내드립니다.</span>
+            <span class="err" id="call-err">연락처를 다시 확인해 주세요. 예: 010-1234-5678</span>
+          </div>
+
           <p class="err" id="form-err">5번 ‘차 상태 솔직 체크’에서 하나 이상 골라주세요.</p>
 
           <div class="submit-row">
@@ -819,8 +831,18 @@ const DEALER_CONFIG = {
 
           <p class="form-foot">
             제출하시면 딜러에게 바로 전달됩니다.<br>
-            <b>전화·문자로 연락드리지 않습니다.</b> 가격은 위 [내 차 매입가 확인]에서 차량번호로 보실 수 있어요.
+            <b>연락처를 남기지 않으시면 전화·문자로 연락드리지 않습니다.</b> 가격은 위 [내 차 매입가 확인]에서 차량번호로 보실 수 있어요.
           </p>
+        </form>
+
+        <!-- 전화 상담을 원한 분에 한해, 연락처만 따로 ‘전화상담 신청’ 폼으로 보냅니다.
+             (연락처가 올라가는 곳은 공개 조회 시트가 아니라 비공개 시트입니다.) -->
+        <iframe name="call_iframe" id="call_iframe" style="display:none" title="전화 상담 접수 처리"></iframe>
+        <form id="call-form" aria-hidden="true" tabindex="-1" style="display:none"
+              action="https://docs.google.com/forms/d/e/1FAIpQLSeztq52hsFYXa8b_fOzwVuiV4A0e-i33l-GqXxB_TJWf_4NLA/formResponse"
+              method="POST" target="call_iframe">
+          <input type="hidden" name="entry.1069323670" id="call-plate" value="">
+          <input type="hidden" name="entry.774042933" id="call-phone" value="">
         </form>
 
         <div class="done-box" id="done-box">
@@ -831,6 +853,7 @@ const DEALER_CONFIG = {
             <h3>신청이 접수되었습니다</h3>
             <p class="dsub">아래 <b>두 가지 방법</b> 중 편한 방법으로 내 차 가격을 확인하세요.</p>
             <div class="confirmed" id="confirmed-note">신청서가 정상적으로 접수된 것을 확인했습니다</div>
+            <p class="call-ok" id="call-ok">전화 상담 신청도 함께 접수됐어요.<br>확인 후 딜러가 한 번 연락드립니다.</p>
           </div>
 
           <!-- 방법 1 -->
@@ -882,7 +905,11 @@ const DEALER_CONFIG = {
       <div class="faq">
         <details>
           <summary>정말 전화 안 오나요?</summary>
-          <div class="ans">네. 신청서에 전화번호 칸도, 이메일 칸도 없습니다. 가격은 이 홈페이지 <b>[내 차 매입가 확인]</b>에서 차량번호로 직접 보시고, 연락은 원하실 때만 주세요.</div>
+          <div class="ans">네. 전화번호는 필수 칸이 아니라서 남기지 않으셔도 신청됩니다. 가격은 이 홈페이지 <b>[내 차 매입가 확인]</b>에서 차량번호로 직접 보세요.</div>
+        </details>
+        <details>
+          <summary>말로 설명 듣고 싶으면요?</summary>
+          <div class="ans">신청서 <b>7번(선택)</b>에 연락처를 남겨 주세요. 딜러가 직접 <b>한 번</b> 전화로 설명드립니다. 남기지 않으시면 전화는 가지 않고, 카톡이나 이 화면으로만 안내드립니다.</div>
         </details>
         <details>
           <summary>가격은 언제 볼 수 있나요?</summary>
@@ -1283,6 +1310,15 @@ const DEALER_CONFIG = {
   var statuses = document.querySelectorAll('input[name="entry.760322145"]');
   var submitted = false;
 
+  /* 전화 상담(선택) — 연락처를 남긴 경우에만 별도 폼으로 함께 보냅니다 */
+  var callInput = document.getElementById("f-call");
+  var callErr = document.getElementById("call-err");
+  var callForm = document.getElementById("call-form");
+  var callOkEl = document.getElementById("call-ok");
+  var callRequested = false;
+
+  function onlyDigits(v) { return String(v || "").replace(/[^0-9]/g, ""); }
+
   function anyChecked() {
     for (var i = 0; i < statuses.length; i++) {
       if (statuses[i].checked) return true;
@@ -1301,6 +1337,34 @@ const DEALER_CONFIG = {
         return;
       }
       if (errEl) errEl.classList.remove("show");
+
+      /* 7번(선택) 연락처: 비어 있으면 그냥 넘어가고, 적혔다면 숫자만 보고 가볍게 확인 */
+      var phone = callInput ? callInput.value.trim() : "";
+      if (phone) {
+        var dg = onlyDigits(phone);
+        if (dg.length < 9 || dg.length > 11) {
+          e.preventDefault();
+          if (callErr) {
+            callErr.classList.add("show");
+            callErr.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+          return;
+        }
+      }
+      if (callErr) callErr.classList.remove("show");
+
+      if (phone && callForm) {
+        var callPlateEl = document.getElementById("call-plate");
+        var callPhoneEl = document.getElementById("call-phone");
+        if (callPlateEl) callPlateEl.value = plateInput ? plateInput.value.trim() : "";
+        if (callPhoneEl) callPhoneEl.value = phone;
+        try {
+          callForm.submit();
+          callRequested = true;
+        } catch (callErrObj) {
+          callRequested = false;
+        }
+      }
 
       submitted = true;
       if (submitBtn) {
@@ -1338,6 +1402,8 @@ const DEALER_CONFIG = {
     // 완료 화면의 카톡 버튼 / 차량번호
     var donePlate = document.getElementById("done-plate");
     if (donePlate && typedPlate) donePlate.textContent = typedPlate;
+
+    if (callRequested && callOkEl) callOkEl.style.display = "block";
 
     var kakaoBtn = document.getElementById("kakao-btn");
     var kakaoSoon = document.getElementById("kakao-soon");
